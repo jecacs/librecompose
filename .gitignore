@@ -1,0 +1,14 @@
+# Local builds
+/target/
+/build/
+**/cmake-build-*/
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+
+# Keep personal sessions, recordings and plugin state out of the source tree.
+/local/
+.env
+.env.*
+!.env.example

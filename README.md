@@ -1,0 +1,32 @@
+# LibreCompose
+
+LibreCompose is an AI-first digital audio workstation in development for Linux and macOS. The goal is to write standard notation and linked tablature, import Guitar Pro scores, record multiple tracks, play instruments through VST3, and mix and master a release. A musician should be able to ask an agent over MCP for two variations, audition each with a selected take, and keep one as a single undoable edit. Editing and recording must also work offline without an AI account.
+
+**Current state** — development foundation. The Rust workspace exercises musical time and audio block boundaries. The [research probes](docs/research/probes/README.md) are separate experiments. There is no desktop app, audio host, recorder or LibreCompose MCP server to launch yet.
+
+**Continuing development?** Read the [current handoff](LIBRECOMPOSE_START_EN.md) and start with [M0.1](docs/development.md#implementation-order).
+
+## Start here
+
+From the project directory, with Bash, Rust 1.100.1, Cargo, rustfmt and Clippy installed, run
+
+```sh
+./scripts/doctor.sh
+./scripts/check.sh
+```
+
+With rustup, install the [pinned toolchain](rust-toolchain.toml) and components before working offline. A distribution toolchain also works if it provides those tools. The check runs formatting, Clippy and tests offline with the dependency resolution in [Cargo.lock](Cargo.lock). It needs neither Node nor C++, a display, an audio device or sibling source trees.
+
+The doctor also reports optional tools and research checkouts. See the [development plan](docs/development.md) for what each experiment needs. Keep private recordings, plugin state and personal sessions outside this repository or under the ignored `local/` directory. Only add original or appropriately licensed fixtures with provenance to source control.
+
+## Where to work
+
+- [Development plan](docs/development.md) gives the next task, a shared musical example, integration order and acceptance checks.
+- [Architecture decisions](docs/adr/0001-project-and-engine.md) reconcile the initial proposal with recording, agent access and recovery. Start here for current prototype boundaries.
+- [Project core](crates/project-core/src/lib.rs) is the Rust domain library. Introduce UI, protocol, storage and native adapters only when their first checks need them.
+- [Studio research](docs/research/studio-architecture.md) and [MCP research](docs/research/ai-first-mcp.md) expand the [archived November brief](docs/archive/brief-2026-11-03.md) and [early architecture review](docs/research/architecture-review.md). The brief preserves the original product decisions and historical proposals.
+- [Probe instructions and revisions](docs/research/probes/README.md) describe the optional sibling `../librecompose-refs/` directory. Neither copy its projects into LibreCompose nor link the application to those working trees.
+
+## License
+
+LibreCompose uses the [GNU Affero General Public License, version 3](LICENSE). Workspace metadata uses `AGPL-3.0-only`. See [third-party notes](THIRD-PARTY-NOTICES.md) for the scope of the research dependencies.
